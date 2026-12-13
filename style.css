@@ -26,10 +26,13 @@ ul.features { padding-left: 1.2em; }
 ul.features li { margin: 6px 0; }
 h2 { font-size: 1.25rem; margin-top: 2em; }
 .small { color: var(--muted); font-size: 0.9rem; }
-header.page { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-header.page img { width: 48px; height: 48px; }
-header.page a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1.2rem; }
 footer {
   max-width: 680px; margin: 0 auto; padding: 16px 24px 40px;
   border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem;
 }
+.cta {
+  display: inline-block; margin-top: 20px; padding: 12px 24px; border-radius: 999px;
+  background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
+}
+.cta:hover { background: #255a41; }
+.cta:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }

@@ -7,14 +7,29 @@
   <meta name="description" content="Point your camera at a word in a book, and Vazheh saves it with its sentence, its meanings and its grammar.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="menu.css">
 </head>
 <body>
+<!-- menu -->
+<div class="bar">
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-pane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
+  <a class="brand" href="./"><img src="logo.svg" alt="">Vazheh</a>
+</div>
+<div class="site-scrim"></div>
+<nav id="site-pane" class="site-pane" aria-label="Site">
+  <div class="site-pane-head"><img src="logo.svg" alt="">Vazheh</div>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</a>
+  <a href="how-to.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>How to use</a>
+  <a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Privacy policy</a>
+</nav>
+<!-- /menu -->
 <main>
   <section class="hero">
     <img src="logo-animated.svg" alt="Vazheh logo: a baobab growing from an open book">
     <h1>VAZHEH</h1>
     <p class="tagline">Capture words from the books you read.</p>
     <span class="status">Android app · coming soon</span>
+    <p><a class="cta" href="how-to.html">See how it works</a></p>
   </section>
 
   <h2>What it does</h2>
@@ -28,8 +43,11 @@
 
   <p class="small"><em>Vazheh</em> (<bdi lang="fa">واژه</bdi>, /vɒːˈʒe/) is Persian for “word”.</p>
 </main>
-<footer>
+<footer class="site-links">
+  <a href="./">Home</a>
+  <a href="how-to.html">How to use</a>
   <a href="privacy.html">Privacy policy</a>
 </footer>
+<script src="menu.js"></script>
 </body>
 </html>
