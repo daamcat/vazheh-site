@@ -74,6 +74,7 @@ header p{margin:6px 0 0;color:var(--soft);max-width:60ch}
 .sent small{display:block;color:rgba(255,255,255,.6);margin-top:6px;font-size:11px}
 .snack{position:absolute;left:12px;right:12px;bottom:24px;background:#323232;color:#fff;border-radius:8px;padding:11px 14px;display:flex;justify-content:space-between;opacity:0;transition:opacity .4s;z-index:6;font-size:12.5px}
 .snack b{color:#d0bcff}
+.cam .snack{top:80px;bottom:auto;cursor:pointer}
 .phone[data-k=saved] .cam .snack{opacity:1}
 .phone[data-k=saved] .cam .bottom{opacity:0}
 .phone[data-k=scan] .cap{color:#777}
@@ -227,7 +228,7 @@ li[aria-current=step] .bar{display:block}
 <div class="side kb"><svg viewBox="0 0 24 24"><path d="M20,5H4c-1.1,0 -1.99,0.9 -1.99,2L2,17c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V7c0,-1.1 -0.9,-2 -2,-2zM11,8h2v2h-2zM11,11h2v2h-2zM8,8h2v2H8zM8,11h2v2H8zM5,11h2v2H5zM5,8h2v2H5zM16,17H8v-2h8v2zM16,13h-2v-2h2v2zM16,10h-2V8h2v2zM19,13h-2v-2h2v2zM19,10h-2V8h2v2z"/></svg></div>
 <div class="side again"><svg viewBox="0 0 24 24"><path d="M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.58 -7.99,8s3.57,8 7.99,8c3.73,0 6.84,-2.55 7.73,-6h-2.08c-0.82,2.33 -3.04,4 -5.65,4 -3.31,0 -6,-2.69 -6,-6s2.69,-6 6,-6c1.66,0 3.14,0.69 4.22,1.78L13,11h7V4l-2.35,2.35z"/></svg></div>
 </div>
-<div class="snack"><span>Saved “verhaftet”</span><b>Undo</b></div>
+<div class="snack"><span>Saved “verhaftet” ›</span><b>Undo</b></div>
 <svg class="flyer leafsvg" id="flyer"><use href="#leaf"/></svg>
 </div>
 
@@ -316,10 +317,10 @@ li[aria-current=step] .bar{display:block}
 
 <div>
 <ol id="steps">
-<li><button data-i="0"><span class="num">1</span><h2>Aim the leaf at a word</h2><p>Check the book · chapter at the top, hold your phone over the page, and drag the leaf onto the word you don't know. It floats just above your fingertip, so your finger never hides the word.</p><span class="bar"><i></i></span></button></li>
+<li><button data-i="0"><span class="num">1</span><h2>Aim the leaf at a word</h2><p>Check the book · chapter at the top, hold your phone over the page, and drag the leaf onto the word you don't know. It floats above your fingertip, so your finger never hides the word. Need the whole page in view? Turn the phone sideways: the buttons move to the edge, under your thumb.</p><span class="bar"><i></i></span></button></li>
 <li><button data-i="1"><span class="num">2</span><h2>Let go to read it</h2><p>The leaf turns amber while Vazheh reads the word under it, then green when it has the word and its whole sentence. You can also just tap Capture. Wrong word? ✕ throws it away, ↻ reads again.</p><span class="bar"><i></i></span></button></li>
-<li><button data-i="2"><span class="num">3</span><h2>Tap the leaf to save</h2><p>Tap inside the green ring, and the leaf flies into your chapter, even with no internet. Tap anywhere else to let the word go. No book at hand? The keyboard button lets you type a word instead.</p><span class="bar"><i></i></span></button></li>
-<li><button data-i="3"><span class="num">4</span><h2>Meanings arrive by themselves</h2><p>In the background Vazheh finds the base form, grammar, meanings and examples in German and English, and translations into your book's languages, including Persian. You can edit anything.</p><span class="bar"><i></i></span></button></li>
+<li><button data-i="2"><span class="num">3</span><h2>Tap the leaf to save</h2><p>Tap inside the green ring, and the leaf flies into your chapter, even with no internet. Tap anywhere else to let the word go. Tap the “Saved ›” message to open the chapter. No book at hand? The keyboard button lets you type a word instead.</p><span class="bar"><i></i></span></button></li>
+<li><button data-i="3"><span class="num">4</span><h2>Meanings arrive by themselves</h2><p>In the background Vazheh finds the base form, grammar, meanings and examples in German and English, and translations into your book's languages, such as Persian or Russian. You can edit anything.</p><span class="bar"><i></i></span></button></li>
 <li><button data-i="4"><span class="num">5</span><h2>Practise with flashcards</h2><p>A dot on ☰ means words are due. Open Practice from the side menu, guess the meaning, show the answer, and say whether you were right. Words you know come back less and less often; words you miss come back soon.</p><span class="bar"><i></i></span></button></li>
 <li><button data-i="5"><span class="num">6</span><h2>Share, print or sync</h2><p>In Books &amp; chapters, ⋮ on a book or chapter sends it to a friend or saves it as a PDF word list to print. In Settings, Sync keeps all your devices in step through Nextcloud or Dropbox.</p><span class="bar"><i></i></span></button></li>
 </ol>
@@ -345,8 +346,8 @@ const $=id=>document.getElementById(id);
 const ph=$('ph'),paper=$('paper'),target=$('target'),hl=$('hl'),fg=$('fg'),cap=$('cap'),cnt=$('cnt'),aim=$('aim'),flyer=$('flyer'),label=$('label');
 const items=[...document.querySelectorAll('#steps li')],play=$('play');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const W=280,H=600,CENTRE=[140,300],WORD=[92,246],LIFT=44; // LIFT: the leaf floats 64 dp above the finger
-const CAP=[140,548],MENU=[31,53],PRACTICE=[90,154],SHOW=[140,539],RIGHT=[201,539],MORE=[252,110],PDFITEM=[90,475];
+const W=280,H=600,CENTRE=[140,300],WORD=[92,246],LIFT=60; // LIFT: the leaf floats 88 dp above the finger
+const CAP=[140,548],MENU=[31,53],PRACTICE=[90,154],SHOW=[140,539],RIGHT=[201,539],SNACK=[100,99],MORE=[252,110],PDFITEM=[90,475];
 let end={x:0,y:0};
 function measure(){
   let x=0,y=0,e=target;
@@ -392,7 +393,9 @@ const T=[
  [1,'cam','scan',1400,()=>{finger(null);cap.textContent='Reading…'}],
  [1,'cam','found',2800,()=>{cap.textContent='verhaftet'}],
  [2,'cam','found',900,()=>{place(0,0,true);leafAt(WORD,true);cap.textContent='verhaftet';finger(WORD)}],
- [2,'cam','saved',3000,()=>{finger(WORD,'tap');cap.textContent='Capture';fly();setTimeout(()=>finger(null),400)}],
+ [2,'cam','saved',2000,()=>{finger(WORD,'tap');cap.textContent='Capture';fly();setTimeout(()=>finger(null),400)}],
+ [2,'cam','saved',800,()=>finger(SNACK)],
+ [2,'cam','saved',500,()=>finger(SNACK,'tap')],
  [3,'words','pending',1700,()=>finger(null)],
  [3,'words','filled',3600,()=>{}],
  [4,'cam','a',900,()=>{camIdle();place(0,0,true);leafAt(WORD,true);finger(MENU)}],
